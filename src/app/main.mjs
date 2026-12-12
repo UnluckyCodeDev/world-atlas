@@ -3,18 +3,16 @@ const ctx = canvas.getContext('2d');
 const coordsDisplay = document.getElementById('coords');
 
 const REGION_ID = 'aurora-basin';
-const ZOOM = 1; // Only Zoom 1 exists right now
 const TILE_SIZE = 256;
-const MAP_SIZE = TILE_SIZE * Math.pow(2, ZOOM);
+const MAX_ZOOM = 4; 
 
-// Camera State
+// Camera State: operates in "World Coordinates" (Zoom 0)
 let camera = {
-    x: MAP_SIZE / 2, // Center X
-    y: MAP_SIZE / 2, // Center Y
-    zoom: 1          // UI Zoom (not map zoom level)
+    x: TILE_SIZE / 2, // Center of Zoom 0 map
+    y: TILE_SIZE / 2,
+    zoom: 1          
 };
 
-// Interaction State
 let isDragging = false;
 let lastMouse = { x: 0, y: 0 };
 
@@ -25,7 +23,6 @@ function resize() {
 }
 window.addEventListener('resize', resize);
 
-// --- Input Handling ---
 canvas.addEventListener('mousedown', (e) => {
     isDragging = true;
     lastMouse = { x: e.clientX, y: e.clientY };
@@ -42,9 +39,10 @@ window.addEventListener('mousemove', (e) => {
     const dx = e.clientX - lastMouse.x;
     const dy = e.clientY - lastMouse.y;
     
-    // Move camera inversely to mouse
-    camera.x -= dx / camera.zoom;
-    camera.y -= dy / camera.zoom;
+    // Divide by zoom to make panning speed feel consistent
+    const worldScale = TILE_SIZE / (TILE_SIZE * Math.pow(2, camera.zoom));
+    camera.x -= dx * worldScale;
+    camera.y -= dy * worldScale;
     
     lastMouse = { x: e.clientX, y: e.clientY };
     render();
@@ -52,58 +50,78 @@ window.addEventListener('mousemove', (e) => {
 
 canvas.addEventListener('wheel', (e) => {
     e.preventDefault();
-    const zoomFactor = e.deltaY < 0 ? 1.1 : 0.9;
     
-    // Clamp UI zoom so we don't zoom into oblivion
-    camera.zoom = Math.max(0.5, Math.min(camera.zoom * zoomFactor, 5));
+    // Zoom towards the center of the screen
+    const zoomFactor = e.deltaY < 0 ? 1.2 : 0.8;
+    camera.zoom = Math.max(0, Math.min(camera.zoom + Math.log2(zoomFactor), MAX_ZOOM));
     render();
 }, { passive: false });
 
-// --- Rendering ---
 const tileCache = new Map();
 
-function loadTile(x, y) {
-    const key = `${x}_${y}`;
-    if (tileCache.has(key)) return tileCache.get(key);
-    const img = new Image();
-    img.src = `./tiles/${REGION_ID}/${ZOOM}/${x}/${y}.webp`;
-    tileCache.set(key, img);
-    img.onload = () => render();
-    return img;
+function getTileURL(z, x, y) {
+    return `./tiles/${REGION_ID}/${z}/${x}/${y}.webp`;
+}
+
+function drawTile(z, tx, ty, screenX, screenY, screenSize) {
+    // Calculate pixel coordinates on the screen
+    const key = `${z}_${tx}_${ty}`;
+    
+    if (!tileCache.has(key)) {
+        const img = new Image();
+        img.src = getTileURL(z, tx, ty);
+        tileCache.set(key, img);
+        img.onload = () => render();
+        // If tile doesn't exist, fail silently (it's outside the world boundary)
+        img.onerror = () => { img.complete = true; }; 
+    }
+    
+    const img = tileCache.get(key);
+    if (img.complete && img.naturalWidth > 0) {
+        ctx.drawImage(img, screenX, screenY, screenSize, screenSize);
+    }
 }
 
 function render() {
-    ctx.fillStyle = '#111'; // Background
+    ctx.fillStyle = '#111';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    ctx.save();
+    // Determine the current integer zoom level based on camera zoom
+    const currentZ = Math.max(0, Math.min(Math.floor(camera.zoom), MAX_ZOOM));
+    const zScale = Math.pow(2, currentZ);
     
-    // Move origin to center of screen
-    ctx.translate(canvas.width / 2, canvas.height / 2);
+    // Size of one tile on screen
+    const screenTileSize = TILE_SIZE * Math.pow(2, camera.zoom - currentZ);
     
-    // Apply camera zoom and offset
-    ctx.scale(camera.zoom, camera.zoom);
-    ctx.translate(-camera.x, -camera.y);
+    // World coordinates to screen mapping
+    const worldToScreenX = (wx) => (wx * Math.pow(2, camera.zoom)) - (camera.x * Math.pow(2, camera.zoom)) + canvas.width / 2;
+    const worldToScreenY = (wy) => (wy * Math.pow(2, camera.zoom)) - (camera.y * Math.pow(2, camera.zoom)) + canvas.height / 2;
 
-    // Draw all 4 tiles
-    for (let tx = 0; tx < 2; tx++) {
-        for (let ty = 0; ty < 2; ty++) {
-            const img = loadTile(tx, ty);
-            if (img.complete) {
-                ctx.drawImage(
-                    img, 
-                    tx * TILE_SIZE, 
-                    ty * TILE_SIZE, 
-                    TILE_SIZE, 
-                    TILE_SIZE
-                );
-            }
+    // Calculate which tiles are visible
+    const startX = Math.floor((camera.x * zScale) / TILE_SIZE) - 2;
+    const endX = Math.ceil((camera.x * zScale) / TILE_SIZE) + 2;
+    const startY = Math.floor((camera.y * zScale) / TILE_SIZE) - 2;
+    const endY = Math.ceil((camera.y * zScale) / TILE_SIZE) + 2;
+    
+    const maxGrid = zScale;
+
+    for (let tx = startX; tx <= endX; tx++) {
+        for (let ty = startY; ty <= endY; ty++) {
+            // Bounds check
+            if (tx < 0 || ty < 0 || tx >= maxGrid || ty >= maxGrid) continue;
+
+            // Calculate screen position based on world coordinates
+            const worldX = tx * (TILE_SIZE / zScale);
+            const worldY = ty * (TILE_SIZE / zScale);
+            
+            const screenX = worldToScreenX(worldX);
+            const screenY = worldToScreenY(worldY);
+
+            drawTile(currentZ, tx, ty, screenX, screenY, screenTileSize);
         }
     }
 
-    ctx.restore();
-    coordsDisplay.textContent = `Zoom: ${camera.zoom.toFixed(2)}x | Drag to Pan, Scroll to Zoom`;
+    coordsDisplay.textContent = `Zoom: ${camera.zoom.toFixed(2)} (LOD: ${currentZ}) | X: ${camera.x.toFixed(0)}, Y: ${camera.y.toFixed(0)}`;
 }
 
-// Init
 resize();
