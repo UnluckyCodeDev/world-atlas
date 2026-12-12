@@ -4,11 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>World Atlas</title>
-    <style>
-        body { font-family: system-ui, sans-serif; background: #1a1a1a; color: #e0e0e0; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
-    </style>
+    <link rel="stylesheet" href="./app/styles/main.css">
 </head>
 <body>
-    <h1>🌍 World Atlas Pipeline Active</h1>
+    <div id="ui-overlay">
+        <h1>🌍 World Atlas</h1>
+        <p id="coords">X: 0, Y: 0 | Zoom: 1</p>
+    </div>
+    <canvas id="map-canvas"></canvas>
+    
+    <!-- Entry point for our app -->
+    <script type="module" src="./app/main.mjs"></script>
 </body>
 </html>
