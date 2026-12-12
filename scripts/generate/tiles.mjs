@@ -16,13 +16,13 @@ function getColor(height) {
   return { r: 255, g: 255, b: 255 };
 }
 
-export async function generateRegionTiles(regionId, seed) {
+export async function generateRegionTiles(regionId, seed, maxZoom) {
   const noise = createTerrainNoise(seed);
   const distTiles = resolve(process.cwd(), 'dist', 'tiles', regionId);
   
   console.log(`🏔️  Generating terrain for region: ${regionId} across Zooms 0-${MAX_ZOOM}...`);
 
-  for (let z = 0; z <= MAX_ZOOM; z++) {
+  for (let z = 0; z <= maxZoom; z++) {
     const gridSize = Math.pow(2, z);
     // Scale noise down as we zoom in, so terrain features stay the same size visually
     const noiseScale = 0.005 / Math.pow(2, z); 

@@ -12,10 +12,11 @@ body { background: #111; color: #eee; font-family: system-ui, sans-serif; overfl
     position: absolute;
     top: 20px;
     left: 20px;
-    background: rgba(0, 0, 0, 0.7);
+    background: rgba(0, 0, 0, 0.8);
     padding: 15px;
     border-radius: 8px;
-    pointer-events: none; /* Let clicks pass through to the canvas */
+    pointer-events: auto; 
+    z-index: 10; /* Ensure it sits on top of the canvas */
 }
 
 h1 { font-size: 1.2rem; margin-bottom: 5px; }

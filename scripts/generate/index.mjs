@@ -1,4 +1,4 @@
-import { cpSync, mkdirSync, rmSync } from 'node:fs';
+import { cpSync, mkdirSync, rmSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { generateRegionTiles } from './tiles.mjs';
 
@@ -7,15 +7,26 @@ const dist = resolve(root, 'dist');
 
 console.log('🏗️  Building World Atlas...');
 
-// Clean out the old dist folder so we don't get stale files
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist, { recursive: true });
 
 // 1. Copy client files
 cpSync(resolve(root, 'src'), dist, { recursive: true });
 
-// 2. Generate Map Tiles
-// We use a hardcoded seed for now
-await generateRegionTiles('aurora-basin', 'world-atlas-v1');
+// 2. Read world data
+const worldData = JSON.parse(readFileSync(resolve(root, 'content/world.json'), 'utf-8'));
+mkdirSync(resolve(dist, 'data'), { recursive: true });
+
+// 3. Generate regions
+for (const region of worldData.regions) {
+    await generateRegionTiles(region.id, region.seed, region.maxZoom);
+}
+
+// 4. Write the manifest
+writeFileSync(
+    resolve(dist, 'data', 'manifest.json'), 
+    JSON.stringify(worldData, null, 2)
+);
+console.log(`📦 Generated manifest for ${worldData.regions.length} regions.`);
 
 console.log('✅ Build complete. Output in dist/');

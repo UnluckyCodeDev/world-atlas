@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "regions": [
+    { "id": "aurora-basin", "name": "Aurora Basin", "seed": "alpha-99", "maxZoom": 4 },
+    { "id": "ember-wastes", "name": "Ember Wastes", "seed": "beta-12", "maxZoom": 4 },
+    { "id": "glass-sea", "name": "Glass Sea", "seed": "gamma-77", "maxZoom": 4 },
+    { "id": "iron-mesa", "name": "Iron Mesa", "seed": "delta-04", "maxZoom": 4 },
+    { "id": "shattered-isles", "name": "Shattered Isles", "seed": "omega-55", "maxZoom": 4 }
+  ]
+}

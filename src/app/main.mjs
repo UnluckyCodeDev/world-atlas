@@ -1,20 +1,51 @@
 const canvas = document.getElementById('map-canvas');
 const ctx = canvas.getContext('2d');
 const coordsDisplay = document.getElementById('coords');
+const regionSelect = document.getElementById('region-select');
 
-const REGION_ID = 'aurora-basin';
 const TILE_SIZE = 256;
-const MAX_ZOOM = 4; 
+let MAX_ZOOM = 4;
 
-// Camera State: operates in "World Coordinates" (Zoom 0)
-let camera = {
-    x: TILE_SIZE / 2, // Center of Zoom 0 map
-    y: TILE_SIZE / 2,
-    zoom: 1          
-};
-
+let currentRegion = null;
+let camera = { x: TILE_SIZE / 2, y: TILE_SIZE / 2, zoom: 1 };
 let isDragging = false;
 let lastMouse = { x: 0, y: 0 };
+const tileCache = new Map();
+
+async function init() {
+    // 1. Fetch manifest
+    const res = await fetch('./data/manifest.json');
+    const worldData = await res.json();
+
+    // 2. Populate dropdown
+    worldData.regions.forEach(region => {
+        const opt = document.createElement('option');
+        opt.value = region.id;
+        opt.textContent = region.name;
+        regionSelect.appendChild(opt);
+    });
+
+    // 3. Handle region change
+    regionSelect.addEventListener('change', (e) => {
+        switchRegion(e.target.value);
+    });
+
+    // 4. Load initial region from URL hash or default
+    const hash = window.location.hash.replace('#/region/', '');
+    const initialRegionId = hash || worldData.regions[0].id;
+    regionSelect.value = initialRegionId;
+    switchRegion(initialRegionId);
+
+    resize();
+}
+
+function switchRegion(regionId) {
+    currentRegion = regionId;
+    window.location.hash = `#/region/${regionId}`;
+    tileCache.clear();
+    camera = { x: TILE_SIZE / 2, y: TILE_SIZE / 2, zoom: 1 }; // Reset camera
+    render();
+}
 
 function resize() {
     canvas.width = window.innerWidth;
@@ -57,10 +88,8 @@ canvas.addEventListener('wheel', (e) => {
     render();
 }, { passive: false });
 
-const tileCache = new Map();
-
 function getTileURL(z, x, y) {
-    return `./tiles/${REGION_ID}/${z}/${x}/${y}.webp`;
+    return `./tiles/${currentRegion}/${z}/${x}/${y}.webp`;
 }
 
 function drawTile(z, tx, ty, screenX, screenY, screenSize) {
@@ -124,4 +153,4 @@ function render() {
     coordsDisplay.textContent = `Zoom: ${camera.zoom.toFixed(2)} (LOD: ${currentZ}) | X: ${camera.x.toFixed(0)}, Y: ${camera.y.toFixed(0)}`;
 }
 
-resize();
+init();
