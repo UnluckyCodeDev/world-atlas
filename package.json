@@ -1,13 +1,11 @@
 {
   "name": "world-atlas",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "version": "0.1.0",
+  "description": "A procedural world atlas scaled for GitHub Pages.",
+  "type": "module",
+  "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "module"
+    "build": "node scripts/generate/index.mjs",
+    "verify": "node scripts/verify/size-report.mjs"
+  }
 }
