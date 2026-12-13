@@ -19,7 +19,8 @@ mkdirSync(resolve(dist, 'data'), { recursive: true });
 
 // 3. Generate regions
 for (const region of worldData.regions) {
-    await generateRegionTiles(region.id, region.seed, region.maxZoom);
+    // CRITICAL: You must use 'await' here!
+    await generateRegionTiles(region.id, region.seed);
 }
 
 // 4. Write the manifest

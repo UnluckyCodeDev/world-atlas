@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import { createTerrainNoise } from './terrain.mjs';
 
 const TILE_SIZE = 256;
-const MAX_ZOOM = 4; // 0, 1, 2, 3, 4
+const MAX_ZOOM = 5; // Increased from 4
 
 function getColor(height) {
   if (height < 0.35) return { r: 10, g: 40, b: 100 };
@@ -16,15 +16,14 @@ function getColor(height) {
   return { r: 255, g: 255, b: 255 };
 }
 
-export async function generateRegionTiles(regionId, seed, maxZoom) {
+export async function generateRegionTiles(regionId, seed) {
   const noise = createTerrainNoise(seed);
   const distTiles = resolve(process.cwd(), 'dist', 'tiles', regionId);
   
   console.log(`🏔️  Generating terrain for region: ${regionId} across Zooms 0-${MAX_ZOOM}...`);
 
-  for (let z = 0; z <= maxZoom; z++) {
+  for (let z = 0; z <= MAX_ZOOM; z++) {
     const gridSize = Math.pow(2, z);
-    // Scale noise down as we zoom in, so terrain features stay the same size visually
     const noiseScale = 0.005 / Math.pow(2, z); 
 
     for (let tx = 0; tx < gridSize; tx++) {

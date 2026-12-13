@@ -1,10 +1,25 @@
 {
   "version": 1,
   "regions": [
-    { "id": "aurora-basin", "name": "Aurora Basin", "seed": "alpha-99", "maxZoom": 4 },
-    { "id": "ember-wastes", "name": "Ember Wastes", "seed": "beta-12", "maxZoom": 4 },
-    { "id": "glass-sea", "name": "Glass Sea", "seed": "gamma-77", "maxZoom": 4 },
-    { "id": "iron-mesa", "name": "Iron Mesa", "seed": "delta-04", "maxZoom": 4 },
-    { "id": "shattered-isles", "name": "Shattered Isles", "seed": "omega-55", "maxZoom": 4 }
+    { "id": "region-01", "name": "Aethelgard", "seed": "seed-01" },
+    { "id": "region-02", "name": "Brimstone", "seed": "seed-02" },
+    { "id": "region-03", "name": "Crystalfall", "seed": "seed-03" },
+    { "id": "region-04", "name": "Dragonspine", "seed": "seed-04" },
+    { "id": "region-05", "name": "Eldoria", "seed": "seed-05" },
+    { "id": "region-06", "name": "Frostvale", "seed": "seed-06" },
+    { "id": "region-07", "name": "Glimmerwood", "seed": "seed-07" },
+    { "id": "region-08", "name": "Hollowmist", "seed": "seed-08" },
+    { "id": "region-09", "name": "Ironforge", "seed": "seed-09" },
+    { "id": "region-10", "name": "Jadefire", "seed": "seed-10" },
+    { "id": "region-11", "name": "Kaldheim", "seed": "seed-11" },
+    { "id": "region-12", "name": "Lumeria", "seed": "seed-12" },
+    { "id": "region-13", "name": "Mystara", "seed": "seed-13" },
+    { "id": "region-14", "name": "Nyxwood", "seed": "seed-14" },
+    { "id": "region-15", "name": "Obsidian", "seed": "seed-15" },
+    { "id": "region-16", "name": "Pyre", "seed": "seed-16" },
+    { "id": "region-17", "name": "Quicksilver", "seed": "seed-17" },
+    { "id": "region-18", "name": "Runestone", "seed": "seed-18" },
+    { "id": "region-19", "name": "Sunspire", "seed": "seed-19" },
+    { "id": "region-20", "name": "Thornwood", "seed": "seed-20" }
   ]
 }

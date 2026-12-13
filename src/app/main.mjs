@@ -12,6 +12,8 @@ let isDragging = false;
 let lastMouse = { x: 0, y: 0 };
 const tileCache = new Map();
 
+function clamp(val, min, max) { return Math.max(min, Math.min(max, val)); }
+
 async function init() {
     // 1. Fetch manifest
     const res = await fetch('./data/manifest.json');
@@ -70,10 +72,15 @@ window.addEventListener('mousemove', (e) => {
     const dx = e.clientX - lastMouse.x;
     const dy = e.clientY - lastMouse.y;
     
-    // Divide by zoom to make panning speed feel consistent
     const worldScale = TILE_SIZE / (TILE_SIZE * Math.pow(2, camera.zoom));
-    camera.x -= dx * worldScale;
-    camera.y -= dy * worldScale;
+    let newX = camera.x - dx * worldScale;
+    let newY = camera.y - dy * worldScale;
+
+    // BOUNDARIES: Prevent panning past the edge of the world.
+    // The world size in world-coordinates is TILE_SIZE (at zoom 0).
+    // We clamp the camera center so it can't go past 0 or TILE_SIZE.
+    camera.x = clamp(newX, 0, TILE_SIZE);
+    camera.y = clamp(newY, 0, TILE_SIZE);
     
     lastMouse = { x: e.clientX, y: e.clientY };
     render();
@@ -81,10 +88,10 @@ window.addEventListener('mousemove', (e) => {
 
 canvas.addEventListener('wheel', (e) => {
     e.preventDefault();
-    
-    // Zoom towards the center of the screen
     const zoomFactor = e.deltaY < 0 ? 1.2 : 0.8;
-    camera.zoom = Math.max(0, Math.min(camera.zoom + Math.log2(zoomFactor), MAX_ZOOM));
+    
+    // Clamp zoom between 0 (fully zoomed out) and MAX_ZOOM
+    camera.zoom = clamp(camera.zoom + Math.log2(zoomFactor), 0, MAX_ZOOM);
     render();
 }, { passive: false });
 
