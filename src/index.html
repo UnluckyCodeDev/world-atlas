@@ -7,20 +7,33 @@
     <link rel="stylesheet" href="./app/styles/main.css">
 </head>
 <body>
+    <!-- New Loading Screen -->
+    <div id="loading-screen">
+        <h2>Generating Atlas...</h2>
+        <p>Loading world data</p>
+    </div>
+
+    <div id="map-container">
+        <canvas id="map-canvas"></canvas>
+        <div id="svg-container"></div>
+    </div>
+
+    <!-- UI Overlay -->
     <div id="ui-overlay">
         <h1>🌍 World Atlas</h1>
-        <p id="coords">X: 0, Y: 0 | Zoom: 1</p>
+        <div style="margin: 10px 0;">
+            <select id="region-select" style="padding: 5px; background: #222; color: #fff; border: 1px solid #555; border-radius: 4px;"></select>
+        </div>
+        <p id="coords">Loading...</p>
     </div>
-    <canvas id="map-canvas"></canvas>
+
+    <!-- Lore Panel (Slides in from right) -->
+    <div id="lore-panel">
+        <button id="close-lore">✕ Close</button>
+        <div id="lore-content"></div>
+    </div>
     
     <!-- Entry point for our app -->
     <script type="module" src="./app/main.mjs"></script>
 </body>
-<div id="ui-overlay">
-    <h1>🌍 World Atlas</h1>
-    <div style="margin: 10px 0;">
-        <select id="region-select" style="padding: 5px; background: #222; color: #fff; border: 1px solid #555; border-radius: 4px;"></select>
-    </div>
-    <p id="coords">Loading...</p>
-</div>
 </html>

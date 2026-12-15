@@ -2,9 +2,13 @@ const canvas = document.getElementById('map-canvas');
 const ctx = canvas.getContext('2d');
 const coordsDisplay = document.getElementById('coords');
 const regionSelect = document.getElementById('region-select');
+const svgContainer = document.getElementById('svg-container');
+const lorePanel = document.getElementById('lore-panel');
+const loreContent = document.getElementById('lore-content');
+const closeLoreBtn = document.getElementById('close-lore');
 
 const TILE_SIZE = 256;
-let MAX_ZOOM = 4;
+const MAX_ZOOM = 3;
 
 let currentRegion = null;
 let camera = { x: TILE_SIZE / 2, y: TILE_SIZE / 2, zoom: 1 };
@@ -15,11 +19,9 @@ const tileCache = new Map();
 function clamp(val, min, max) { return Math.max(min, Math.min(max, val)); }
 
 async function init() {
-    // 1. Fetch manifest
     const res = await fetch('./data/manifest.json');
     const worldData = await res.json();
 
-    // 2. Populate dropdown
     worldData.regions.forEach(region => {
         const opt = document.createElement('option');
         opt.value = region.id;
@@ -27,27 +29,63 @@ async function init() {
         regionSelect.appendChild(opt);
     });
 
-    // 3. Handle region change
-    regionSelect.addEventListener('change', (e) => {
-        switchRegion(e.target.value);
-    });
+    regionSelect.addEventListener('change', (e) => switchRegion(e.target.value));
 
-    // 4. Load initial region from URL hash or default
     const hash = window.location.hash.replace('#/region/', '');
     const initialRegionId = hash || worldData.regions[0].id;
     regionSelect.value = initialRegionId;
-    switchRegion(initialRegionId);
-
+    
+    await switchRegion(initialRegionId);
     resize();
 }
 
-function switchRegion(regionId) {
+async function switchRegion(regionId) {
     currentRegion = regionId;
     window.location.hash = `#/region/${regionId}`;
     tileCache.clear();
-    camera = { x: TILE_SIZE / 2, y: TILE_SIZE / 2, zoom: 1 }; // Reset camera
+    camera = { x: TILE_SIZE / 2, y: TILE_SIZE / 2, zoom: 1 };
+    lorePanel.classList.remove('open'); // Close lore panel on switch
+
+    // Load SVG Borders
+    try {
+        const svgRes = await fetch(`./data/regions/${regionId}/borders.svg`);
+        if (svgRes.ok) {
+            svgContainer.innerHTML = await svgRes.text();
+            attachTownEvents();
+        } else {
+            svgContainer.innerHTML = '';
+        }
+    } catch (e) {
+        svgContainer.innerHTML = '';
+    }
+
     render();
 }
+
+function attachTownEvents() {
+    const markers = svgContainer.querySelectorAll('.town-marker');
+    markers.forEach(marker => {
+        marker.addEventListener('click', async (e) => {
+            e.stopPropagation();
+            const townId = marker.getAttribute('data-id');
+            const res = await fetch(`./data/regions/${currentRegion}/${townId}.json`);
+            const data = await res.json();
+            
+            loreContent.innerHTML = `
+                <h2>${data.name}</h2>
+                <p><strong>Population:</strong> ${data.population.toLocaleString()}</p>
+                <p><strong>Culture:</strong> ${data.culture}</p>
+                <hr style="border-color: #444; margin: 20px 0;">
+                ${data.lore}
+            `;
+            lorePanel.classList.add('open');
+        });
+    });
+}
+
+closeLoreBtn.addEventListener('click', () => {
+    lorePanel.classList.remove('open');
+});
 
 function resize() {
     canvas.width = window.innerWidth;
@@ -73,14 +111,8 @@ window.addEventListener('mousemove', (e) => {
     const dy = e.clientY - lastMouse.y;
     
     const worldScale = TILE_SIZE / (TILE_SIZE * Math.pow(2, camera.zoom));
-    let newX = camera.x - dx * worldScale;
-    let newY = camera.y - dy * worldScale;
-
-    // BOUNDARIES: Prevent panning past the edge of the world.
-    // The world size in world-coordinates is TILE_SIZE (at zoom 0).
-    // We clamp the camera center so it can't go past 0 or TILE_SIZE.
-    camera.x = clamp(newX, 0, TILE_SIZE);
-    camera.y = clamp(newY, 0, TILE_SIZE);
+    camera.x = clamp(camera.x - dx * worldScale, 0, TILE_SIZE);
+    camera.y = clamp(camera.y - dy * worldScale, 0, TILE_SIZE);
     
     lastMouse = { x: e.clientX, y: e.clientY };
     render();
@@ -89,51 +121,28 @@ window.addEventListener('mousemove', (e) => {
 canvas.addEventListener('wheel', (e) => {
     e.preventDefault();
     const zoomFactor = e.deltaY < 0 ? 1.2 : 0.8;
-    
-    // Clamp zoom between 0 (fully zoomed out) and MAX_ZOOM
     camera.zoom = clamp(camera.zoom + Math.log2(zoomFactor), 0, MAX_ZOOM);
     render();
 }, { passive: false });
-
-function getTileURL(z, x, y) {
-    return `./tiles/${currentRegion}/${z}/${x}/${y}.webp`;
-}
-
-function drawTile(z, tx, ty, screenX, screenY, screenSize) {
-    // Calculate pixel coordinates on the screen
-    const key = `${z}_${tx}_${ty}`;
-    
-    if (!tileCache.has(key)) {
-        const img = new Image();
-        img.src = getTileURL(z, tx, ty);
-        tileCache.set(key, img);
-        img.onload = () => render();
-        // If tile doesn't exist, fail silently (it's outside the world boundary)
-        img.onerror = () => { img.complete = true; }; 
-    }
-    
-    const img = tileCache.get(key);
-    if (img.complete && img.naturalWidth > 0) {
-        ctx.drawImage(img, screenX, screenY, screenSize, screenSize);
-    }
-}
 
 function render() {
     ctx.fillStyle = '#111';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Determine the current integer zoom level based on camera zoom
     const currentZ = Math.max(0, Math.min(Math.floor(camera.zoom), MAX_ZOOM));
     const zScale = Math.pow(2, currentZ);
-    
-    // Size of one tile on screen
     const screenTileSize = TILE_SIZE * Math.pow(2, camera.zoom - currentZ);
     
-    // World coordinates to screen mapping
-    const worldToScreenX = (wx) => (wx * Math.pow(2, camera.zoom)) - (camera.x * Math.pow(2, camera.zoom)) + canvas.width / 2;
-    const worldToScreenY = (wy) => (wy * Math.pow(2, camera.zoom)) - (camera.y * Math.pow(2, camera.zoom)) + canvas.height / 2;
+    const scale = Math.pow(2, camera.zoom);
+    const offsetX = canvas.width / 2 - (camera.x * scale);
+    const offsetY = canvas.height / 2 - (camera.y * scale);
 
-    // Calculate which tiles are visible
+    // Apply transform to SVG container
+    svgContainer.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
+    // Adjust SVG viewBox to map 1:1 with canvas world coords (256x256)
+    svgContainer.style.width = '256px';
+    svgContainer.style.height = '256px';
+
     const startX = Math.floor((camera.x * zScale) / TILE_SIZE) - 2;
     const endX = Math.ceil((camera.x * zScale) / TILE_SIZE) + 2;
     const startY = Math.floor((camera.y * zScale) / TILE_SIZE) - 2;
@@ -143,17 +152,25 @@ function render() {
 
     for (let tx = startX; tx <= endX; tx++) {
         for (let ty = startY; ty <= endY; ty++) {
-            // Bounds check
             if (tx < 0 || ty < 0 || tx >= maxGrid || ty >= maxGrid) continue;
 
-            // Calculate screen position based on world coordinates
             const worldX = tx * (TILE_SIZE / zScale);
             const worldY = ty * (TILE_SIZE / zScale);
             
-            const screenX = worldToScreenX(worldX);
-            const screenY = worldToScreenY(worldY);
+            const screenX = (worldX * scale) + offsetX;
+            const screenY = (worldY * scale) + offsetY;
 
-            drawTile(currentZ, tx, ty, screenX, screenY, screenTileSize);
+            const key = `${currentZ}_${tx}_${ty}`;
+            if (!tileCache.has(key)) {
+                const img = new Image();
+                img.src = `./tiles/${currentRegion}/${currentZ}/${tx}/${ty}.webp`;
+                tileCache.set(key, img);
+                img.onload = () => render();
+            }
+            const img = tileCache.get(key);
+            if (img.complete && img.naturalWidth > 0) {
+                ctx.drawImage(img, screenX, screenY, screenTileSize, screenTileSize);
+            }
         }
     }
 

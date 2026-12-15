@@ -1,6 +1,8 @@
 import { cpSync, mkdirSync, rmSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { generateRegionTiles } from './tiles.mjs';
+import { generateRegionGIS } from './gis.mjs';
+import { generateRegionSVG } from './svg.mjs'; // <-- Import
 
 const root = process.cwd();
 const dist = resolve(root, 'dist');
@@ -19,8 +21,11 @@ mkdirSync(resolve(dist, 'data'), { recursive: true });
 
 // 3. Generate regions
 for (const region of worldData.regions) {
-    // CRITICAL: You must use 'await' here!
-    await generateRegionTiles(region.id, region.seed);
+    await generateRegionTiles(region.id, region.seed, 3);
+    
+    // Generate the new data!
+    const towns = await generateRegionGIS(region.id, region.seed);
+    generateRegionSVG(region.id, region.seed, towns);
 }
 
 // 4. Write the manifest

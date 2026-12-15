@@ -1,25 +1,505 @@
 {
   "version": 1,
   "regions": [
-    { "id": "region-01", "name": "Aethelgard", "seed": "seed-01" },
-    { "id": "region-02", "name": "Brimstone", "seed": "seed-02" },
-    { "id": "region-03", "name": "Crystalfall", "seed": "seed-03" },
-    { "id": "region-04", "name": "Dragonspine", "seed": "seed-04" },
-    { "id": "region-05", "name": "Eldoria", "seed": "seed-05" },
-    { "id": "region-06", "name": "Frostvale", "seed": "seed-06" },
-    { "id": "region-07", "name": "Glimmerwood", "seed": "seed-07" },
-    { "id": "region-08", "name": "Hollowmist", "seed": "seed-08" },
-    { "id": "region-09", "name": "Ironforge", "seed": "seed-09" },
-    { "id": "region-10", "name": "Jadefire", "seed": "seed-10" },
-    { "id": "region-11", "name": "Kaldheim", "seed": "seed-11" },
-    { "id": "region-12", "name": "Lumeria", "seed": "seed-12" },
-    { "id": "region-13", "name": "Mystara", "seed": "seed-13" },
-    { "id": "region-14", "name": "Nyxwood", "seed": "seed-14" },
-    { "id": "region-15", "name": "Obsidian", "seed": "seed-15" },
-    { "id": "region-16", "name": "Pyre", "seed": "seed-16" },
-    { "id": "region-17", "name": "Quicksilver", "seed": "seed-17" },
-    { "id": "region-18", "name": "Runestone", "seed": "seed-18" },
-    { "id": "region-19", "name": "Sunspire", "seed": "seed-19" },
-    { "id": "region-20", "name": "Thornwood", "seed": "seed-20" }
+    {
+      "id": "region-001",
+      "name": "Region 1",
+      "seed": "seed-1"
+    },
+    {
+      "id": "region-002",
+      "name": "Region 2",
+      "seed": "seed-2"
+    },
+    {
+      "id": "region-003",
+      "name": "Region 3",
+      "seed": "seed-3"
+    },
+    {
+      "id": "region-004",
+      "name": "Region 4",
+      "seed": "seed-4"
+    },
+    {
+      "id": "region-005",
+      "name": "Region 5",
+      "seed": "seed-5"
+    },
+    {
+      "id": "region-006",
+      "name": "Region 6",
+      "seed": "seed-6"
+    },
+    {
+      "id": "region-007",
+      "name": "Region 7",
+      "seed": "seed-7"
+    },
+    {
+      "id": "region-008",
+      "name": "Region 8",
+      "seed": "seed-8"
+    },
+    {
+      "id": "region-009",
+      "name": "Region 9",
+      "seed": "seed-9"
+    },
+    {
+      "id": "region-010",
+      "name": "Region 10",
+      "seed": "seed-10"
+    },
+    {
+      "id": "region-011",
+      "name": "Region 11",
+      "seed": "seed-11"
+    },
+    {
+      "id": "region-012",
+      "name": "Region 12",
+      "seed": "seed-12"
+    },
+    {
+      "id": "region-013",
+      "name": "Region 13",
+      "seed": "seed-13"
+    },
+    {
+      "id": "region-014",
+      "name": "Region 14",
+      "seed": "seed-14"
+    },
+    {
+      "id": "region-015",
+      "name": "Region 15",
+      "seed": "seed-15"
+    },
+    {
+      "id": "region-016",
+      "name": "Region 16",
+      "seed": "seed-16"
+    },
+    {
+      "id": "region-017",
+      "name": "Region 17",
+      "seed": "seed-17"
+    },
+    {
+      "id": "region-018",
+      "name": "Region 18",
+      "seed": "seed-18"
+    },
+    {
+      "id": "region-019",
+      "name": "Region 19",
+      "seed": "seed-19"
+    },
+    {
+      "id": "region-020",
+      "name": "Region 20",
+      "seed": "seed-20"
+    },
+    {
+      "id": "region-021",
+      "name": "Region 21",
+      "seed": "seed-21"
+    },
+    {
+      "id": "region-022",
+      "name": "Region 22",
+      "seed": "seed-22"
+    },
+    {
+      "id": "region-023",
+      "name": "Region 23",
+      "seed": "seed-23"
+    },
+    {
+      "id": "region-024",
+      "name": "Region 24",
+      "seed": "seed-24"
+    },
+    {
+      "id": "region-025",
+      "name": "Region 25",
+      "seed": "seed-25"
+    },
+    {
+      "id": "region-026",
+      "name": "Region 26",
+      "seed": "seed-26"
+    },
+    {
+      "id": "region-027",
+      "name": "Region 27",
+      "seed": "seed-27"
+    },
+    {
+      "id": "region-028",
+      "name": "Region 28",
+      "seed": "seed-28"
+    },
+    {
+      "id": "region-029",
+      "name": "Region 29",
+      "seed": "seed-29"
+    },
+    {
+      "id": "region-030",
+      "name": "Region 30",
+      "seed": "seed-30"
+    },
+    {
+      "id": "region-031",
+      "name": "Region 31",
+      "seed": "seed-31"
+    },
+    {
+      "id": "region-032",
+      "name": "Region 32",
+      "seed": "seed-32"
+    },
+    {
+      "id": "region-033",
+      "name": "Region 33",
+      "seed": "seed-33"
+    },
+    {
+      "id": "region-034",
+      "name": "Region 34",
+      "seed": "seed-34"
+    },
+    {
+      "id": "region-035",
+      "name": "Region 35",
+      "seed": "seed-35"
+    },
+    {
+      "id": "region-036",
+      "name": "Region 36",
+      "seed": "seed-36"
+    },
+    {
+      "id": "region-037",
+      "name": "Region 37",
+      "seed": "seed-37"
+    },
+    {
+      "id": "region-038",
+      "name": "Region 38",
+      "seed": "seed-38"
+    },
+    {
+      "id": "region-039",
+      "name": "Region 39",
+      "seed": "seed-39"
+    },
+    {
+      "id": "region-040",
+      "name": "Region 40",
+      "seed": "seed-40"
+    },
+    {
+      "id": "region-041",
+      "name": "Region 41",
+      "seed": "seed-41"
+    },
+    {
+      "id": "region-042",
+      "name": "Region 42",
+      "seed": "seed-42"
+    },
+    {
+      "id": "region-043",
+      "name": "Region 43",
+      "seed": "seed-43"
+    },
+    {
+      "id": "region-044",
+      "name": "Region 44",
+      "seed": "seed-44"
+    },
+    {
+      "id": "region-045",
+      "name": "Region 45",
+      "seed": "seed-45"
+    },
+    {
+      "id": "region-046",
+      "name": "Region 46",
+      "seed": "seed-46"
+    },
+    {
+      "id": "region-047",
+      "name": "Region 47",
+      "seed": "seed-47"
+    },
+    {
+      "id": "region-048",
+      "name": "Region 48",
+      "seed": "seed-48"
+    },
+    {
+      "id": "region-049",
+      "name": "Region 49",
+      "seed": "seed-49"
+    },
+    {
+      "id": "region-050",
+      "name": "Region 50",
+      "seed": "seed-50"
+    },
+    {
+      "id": "region-051",
+      "name": "Region 51",
+      "seed": "seed-51"
+    },
+    {
+      "id": "region-052",
+      "name": "Region 52",
+      "seed": "seed-52"
+    },
+    {
+      "id": "region-053",
+      "name": "Region 53",
+      "seed": "seed-53"
+    },
+    {
+      "id": "region-054",
+      "name": "Region 54",
+      "seed": "seed-54"
+    },
+    {
+      "id": "region-055",
+      "name": "Region 55",
+      "seed": "seed-55"
+    },
+    {
+      "id": "region-056",
+      "name": "Region 56",
+      "seed": "seed-56"
+    },
+    {
+      "id": "region-057",
+      "name": "Region 57",
+      "seed": "seed-57"
+    },
+    {
+      "id": "region-058",
+      "name": "Region 58",
+      "seed": "seed-58"
+    },
+    {
+      "id": "region-059",
+      "name": "Region 59",
+      "seed": "seed-59"
+    },
+    {
+      "id": "region-060",
+      "name": "Region 60",
+      "seed": "seed-60"
+    },
+    {
+      "id": "region-061",
+      "name": "Region 61",
+      "seed": "seed-61"
+    },
+    {
+      "id": "region-062",
+      "name": "Region 62",
+      "seed": "seed-62"
+    },
+    {
+      "id": "region-063",
+      "name": "Region 63",
+      "seed": "seed-63"
+    },
+    {
+      "id": "region-064",
+      "name": "Region 64",
+      "seed": "seed-64"
+    },
+    {
+      "id": "region-065",
+      "name": "Region 65",
+      "seed": "seed-65"
+    },
+    {
+      "id": "region-066",
+      "name": "Region 66",
+      "seed": "seed-66"
+    },
+    {
+      "id": "region-067",
+      "name": "Region 67",
+      "seed": "seed-67"
+    },
+    {
+      "id": "region-068",
+      "name": "Region 68",
+      "seed": "seed-68"
+    },
+    {
+      "id": "region-069",
+      "name": "Region 69",
+      "seed": "seed-69"
+    },
+    {
+      "id": "region-070",
+      "name": "Region 70",
+      "seed": "seed-70"
+    },
+    {
+      "id": "region-071",
+      "name": "Region 71",
+      "seed": "seed-71"
+    },
+    {
+      "id": "region-072",
+      "name": "Region 72",
+      "seed": "seed-72"
+    },
+    {
+      "id": "region-073",
+      "name": "Region 73",
+      "seed": "seed-73"
+    },
+    {
+      "id": "region-074",
+      "name": "Region 74",
+      "seed": "seed-74"
+    },
+    {
+      "id": "region-075",
+      "name": "Region 75",
+      "seed": "seed-75"
+    },
+    {
+      "id": "region-076",
+      "name": "Region 76",
+      "seed": "seed-76"
+    },
+    {
+      "id": "region-077",
+      "name": "Region 77",
+      "seed": "seed-77"
+    },
+    {
+      "id": "region-078",
+      "name": "Region 78",
+      "seed": "seed-78"
+    },
+    {
+      "id": "region-079",
+      "name": "Region 79",
+      "seed": "seed-79"
+    },
+    {
+      "id": "region-080",
+      "name": "Region 80",
+      "seed": "seed-80"
+    },
+    {
+      "id": "region-081",
+      "name": "Region 81",
+      "seed": "seed-81"
+    },
+    {
+      "id": "region-082",
+      "name": "Region 82",
+      "seed": "seed-82"
+    },
+    {
+      "id": "region-083",
+      "name": "Region 83",
+      "seed": "seed-83"
+    },
+    {
+      "id": "region-084",
+      "name": "Region 84",
+      "seed": "seed-84"
+    },
+    {
+      "id": "region-085",
+      "name": "Region 85",
+      "seed": "seed-85"
+    },
+    {
+      "id": "region-086",
+      "name": "Region 86",
+      "seed": "seed-86"
+    },
+    {
+      "id": "region-087",
+      "name": "Region 87",
+      "seed": "seed-87"
+    },
+    {
+      "id": "region-088",
+      "name": "Region 88",
+      "seed": "seed-88"
+    },
+    {
+      "id": "region-089",
+      "name": "Region 89",
+      "seed": "seed-89"
+    },
+    {
+      "id": "region-090",
+      "name": "Region 90",
+      "seed": "seed-90"
+    },
+    {
+      "id": "region-091",
+      "name": "Region 91",
+      "seed": "seed-91"
+    },
+    {
+      "id": "region-092",
+      "name": "Region 92",
+      "seed": "seed-92"
+    },
+    {
+      "id": "region-093",
+      "name": "Region 93",
+      "seed": "seed-93"
+    },
+    {
+      "id": "region-094",
+      "name": "Region 94",
+      "seed": "seed-94"
+    },
+    {
+      "id": "region-095",
+      "name": "Region 95",
+      "seed": "seed-95"
+    },
+    {
+      "id": "region-096",
+      "name": "Region 96",
+      "seed": "seed-96"
+    },
+    {
+      "id": "region-097",
+      "name": "Region 97",
+      "seed": "seed-97"
+    },
+    {
+      "id": "region-098",
+      "name": "Region 98",
+      "seed": "seed-98"
+    },
+    {
+      "id": "region-099",
+      "name": "Region 99",
+      "seed": "seed-99"
+    },
+    {
+      "id": "region-100",
+      "name": "Region 100",
+      "seed": "seed-100"
+    }
   ]
 }
